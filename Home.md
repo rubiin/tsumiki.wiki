@@ -12,7 +12,7 @@ The default configuration is stored in the `DEFAULT_CONFIG` dictionary. It inclu
 
 The layout configuration defines the sections of the bar and the components displayed in each section:
 
-```js
+```json
 "layout": {
     "left_section": ["workspaces", "window_title"],
     "middle_section": ["datetime"],
@@ -35,7 +35,7 @@ The layout configuration defines the sections of the bar and the components disp
 # Component Configurations
 Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own configuration with customizable options. Here's an example for the battery component:
 
-```js
+```json
 "hypr_sunset": {
     "temperature": "2800k",
     "enabled_icon": "󱩌",
@@ -51,7 +51,7 @@ Other components follow a similar structure, where each configuration defines th
 
 ## HyprSunset 
 
-```js
+```json
 "hypr_sunset": {
     "temperature": "2800k",
     "enabled_icon": "󱩌",
@@ -71,7 +71,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip.
 
 ## HyprIdle 
-```js
+```json
 "hypr_idle": {
     "enabled_icon": "",
     "disabled_icon": "",
@@ -89,7 +89,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip.
 
 ## Battery 
-```js
+```json
 "battery": {
     "enable_label": true,
     "enable_tooltip": true,
@@ -103,7 +103,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip.
 
 ## CPU 
-```js
+```json
 "cpu": {
     "icon": "",
     "icon_size": "12px",
@@ -120,7 +120,7 @@ Other components follow a similar structure, where each configuration defines th
 
 
 ## Memory 
-```js
+```json
 "memory": {
     "icon": "",
     "interval": 2000,
@@ -136,7 +136,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## Storage 
-```js
+```json
 "storage": {
     "icon": "󰋊",
     "interval": 2000,
@@ -152,14 +152,14 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## Workspaces 
-```js
+```json
 "workspaces": {"count": 8, "occupied": true}
 ```
 * count: Number of workspaces.
 * occupied: Indicates whether workspaces should show as occupied or not.
 
 ## Window Title 
-```js
+```json
 "window_title": {"length": 20, "enable_icon": true}
 
 ```
@@ -167,7 +167,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_icon: Whether to display the icon in the title bar.
 
 ## Updates 
-```js
+```json
 "updates": {
     "os": "arch",
     "icon": "󱧘",
@@ -186,7 +186,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## Weather 
-```js
+```json
 "weather": {
     "location": "Kathmandu",
     "interval": 60000,
@@ -201,7 +201,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## Bluetooth 
-```js
+```json
 "bluetooth": {
     "icon_size": 22,
     "enable_label": true,
@@ -213,7 +213,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## Volume 
-```js
+```json
 "volume": {
     "icon_size": "14px",
     "enable_label": true,
@@ -225,7 +225,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_tooltip: Whether to show a tooltip
 
 ## MPRIS 
-```js
+```json
 "mpris": {
     "length": 30,
     "enable_tooltip": true,
@@ -234,7 +234,7 @@ Other components follow a similar structure, where each configuration defines th
 Configures the media player information system (MPRIS) display settings.
 
 ## Language 
-```js
+```json
 "language": {"length": 3}
 
 ```
@@ -243,14 +243,14 @@ Configures the media player information system (MPRIS) display settings.
 
 ## TaskBar and System Tray 
 
-```js
+```json
 "task_bar": {"icon_size": 22}
 "system_tray": {"icon_size": 22}
 ```
 * size - the size of the icon in number
 
 ## Power Button 
-```js
+```json
 "power": {"icon": "󰐥", "icon_size": "12px", "enable_tooltip": true}
 
 ```
