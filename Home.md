@@ -8,7 +8,7 @@ This repository defines the configuration settings for a modular system, allowin
 
 The default configuration is stored in the `DEFAULT_CONFIG` dictionary. It includes default values for various sections, such as the layout of the bar, settings for battery, CPU, weather, and other system components.
 
-### Layout Configuration
+## Layout Configuration
 
 The layout configuration defines the sections of the bar and the components displayed in each section:
 
@@ -49,7 +49,7 @@ Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own con
 Other components follow a similar structure, where each configuration defines things like icon_size, interval, enable_label, and enable_tooltip.
 
 
-## HyprSunset Configuration
+## HyprSunset 
 
 ```js
 "hypr_sunset": {
@@ -70,7 +70,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
-## HyprIdle Configuration
+## HyprIdle 
 ```js
 "hypr_idle": {
     "enabled_icon": "",
@@ -88,7 +88,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
-## Battery Configuration
+## Battery 
 ```js
 "battery": {
     "enable_label": true,
@@ -102,7 +102,7 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
-CPU Configuration
+## CPU 
 ```js
 "cpu": {
     "icon": "",
@@ -119,7 +119,7 @@ CPU Configuration
 * enable_tooltip: Whether to show a tooltip.
 
 
-Memory Configuration
+## Memory 
 ```js
 "memory": {
     "icon": "",
@@ -135,7 +135,7 @@ Memory Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-##Storage Configuration
+## Storage 
 ```js
 "storage": {
     "icon": "󰋊",
@@ -151,14 +151,14 @@ Memory Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Workspaces Configuration
+## Workspaces 
 ```js
 "workspaces": {"count": 8, "occupied": true}
 ```
 * count: Number of workspaces.
 * occupied: Indicates whether workspaces should show as occupied or not.
 
-Window Title Configuration
+## Window Title 
 ```js
 "window_title": {"length": 20, "enable_icon": true}
 
@@ -166,7 +166,7 @@ Window Title Configuration
 * length: Maximum length for the window title.
 * enable_icon: Whether to display the icon in the title bar.
 
-## Updates Configuration
+## Updates 
 ```js
 "updates": {
     "os": "arch",
@@ -185,7 +185,7 @@ Window Title Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Weather Configuration
+## Weather 
 ```js
 "weather": {
     "location": "Kathmandu",
@@ -200,7 +200,7 @@ Window Title Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Bluetooth Configuration
+## Bluetooth 
 ```js
 "bluetooth": {
     "icon_size": 22,
@@ -212,7 +212,7 @@ Window Title Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Volume Configuration
+## Volume 
 ```js
 "volume": {
     "icon_size": "14px",
@@ -224,7 +224,7 @@ Window Title Configuration
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## MPRIS Configuration
+## MPRIS 
 ```js
 "mpris": {
     "length": 30,
@@ -233,7 +233,7 @@ Window Title Configuration
 ```
 Configures the media player information system (MPRIS) display settings.
 
-## Language Configuration
+## Language 
 ```js
 "language": {"length": 3}
 
@@ -241,7 +241,7 @@ Configures the media player information system (MPRIS) display settings.
 
 * length - Sets the length of the language display.
 
-## TaskBar and System Tray Configuration
+## TaskBar and System Tray 
 
 ```js
 "task_bar": {"icon_size": 22}
@@ -249,7 +249,7 @@ Configures the media player information system (MPRIS) display settings.
 ```
 * size - the size of the icon in number
 
-## Power Button Configuration
+## Power Button 
 ```js
 "power": {"icon": "󰐥", "icon_size": "12px", "enable_tooltip": true}
 
