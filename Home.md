@@ -1,3 +1,4 @@
+
 Welcome to the HyDePanel wiki!
 # System Configuration
 
@@ -48,10 +49,211 @@ Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own con
 Other components follow a similar structure, where each configuration defines things like icon_size, interval, enable_label, and enable_tooltip.
 
 
-Component Descriptions
-* Battery: Configure how battery status is displayed.
-* CPU: Customize CPU display settings.
-* Memory: Configure how memory usage is displayed.
-* Workspaces: Number of workspaces and whether they are occupied.
-* WindowTitle: Customize the window title display.
-* Updates: Display system update information.
+## HyprSunset Configuration
+
+```js
+"hypr_sunset": {
+    "temperature": "2800k",
+    "enabled_icon": "󱩌",
+    "disabled_icon": "󰛨",
+    "icon_size": "12px",
+    "interval": 2000,
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* temperature: Sets the color temperature.
+* enabled_icon: The icon used when enabled.
+* disabled_icon: The icon used when disabled.
+* icon_size: Size of the icon.
+* interval: The update interval for hyprsunset.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip.
+
+## HyprIdle Configuration
+```js
+"hypr_idle": {
+    "enabled_icon": "",
+    "disabled_icon": "",
+    "icon_size": "12px",
+    "interval": 2000,
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* enabled_icon: The icon used when enabled.
+* disabled_icon: The icon used when disabled.
+* icon_size: Size of the icon.
+* interval: The update interval for hypridle.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip.
+
+## Battery Configuration
+```js
+"battery": {
+    "enable_label": true,
+    "enable_tooltip": true,
+    "interval": 2000,
+    "hide_label_when_full": true,
+}
+```
+* hide_label_when_full: Hide battery level when battery is full.
+* interval: The update interval for battery.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip.
+
+CPU Configuration
+```js
+"cpu": {
+    "icon": "",
+    "icon_size": "12px",
+    "interval": 2000,
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* interval: The update interval for cpu.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip.
+
+
+Memory Configuration
+```js
+"memory": {
+    "icon": "",
+    "interval": 2000,
+    "icon_size": "12px",
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* interval: The update interval for memory.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+##Storage Configuration
+```js
+"storage": {
+    "icon": "󰋊",
+    "interval": 2000,
+    "icon_size": "14px",
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* interval: The update interval for storage.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## Workspaces Configuration
+```js
+"workspaces": {"count": 8, "occupied": true}
+```
+* count: Number of workspaces.
+* occupied: Indicates whether workspaces should show as occupied or not.
+
+Window Title Configuration
+```js
+"window_title": {"length": 20, "enable_icon": true}
+
+```
+* length: Maximum length for the window title.
+* enable_icon: Whether to display the icon in the title bar.
+
+## Updates Configuration
+```js
+"updates": {
+    "os": "arch",
+    "icon": "󱧘",
+    "icon_size": "14px",
+    "interval": 60000,
+    "enable_tooltip": true,
+    "enable_label": true,
+}
+```
+
+* os: The os to fetch updates count for.
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* interval: The update interval for update.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## Weather Configuration
+```js
+"weather": {
+    "location": "Kathmandu",
+    "interval": 60000,
+    "enable_tooltip": true,
+    "enable_label": true,
+}
+```
+
+* location: The location to display weather for.
+* interval: The update interval for weather.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## Bluetooth Configuration
+```js
+"bluetooth": {
+    "icon_size": 22,
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon_size: Size of the icon in number.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## Volume Configuration
+```js
+"volume": {
+    "icon_size": "14px",
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon_size: Size of the icon in px.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## MPRIS Configuration
+```js
+"mpris": {
+    "length": 30,
+    "enable_tooltip": true,
+}
+```
+Configures the media player information system (MPRIS) display settings.
+
+## Language Configuration
+```js
+"language": {"length": 3}
+
+```
+
+* length - Sets the length of the language display.
+
+## TaskBar and System Tray Configuration
+
+```js
+"task_bar": {"icon_size": 22}
+"system_tray": {"icon_size": 22}
+```
+* size - the size of the icon in number
+
+## Power Button Configuration
+```js
+"power": {"icon": "󰐥", "icon_size": "12px", "enable_tooltip": true}
+
+```
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* enable_tooltip: Whether to show a tooltip
