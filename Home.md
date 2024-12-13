@@ -29,3 +29,56 @@ The layout configuration defines the sections of the bar and the components disp
 * left_section: Displays workspace and window title.
 * middle_section: Displays datetime.
 * right_section: Displays weather, updates, battery, bluetooth, system tray, and power.
+
+
+
+
+# Component Configurations
+Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own configuration with customizable options. Here's an example for the battery component:
+
+```
+python
+Copy code
+"battery": {
+    "enable_label": True,
+    "enable_tooltip": True,
+    "interval": 2000,
+    "hide_label_when_full": True,
+}
+```
+Other components follow a similar structure, where each configuration defines things like icon_size, interval, enable_label, and enable_tooltip.
+
+Example Configurations:
+## HyprSunset:
+
+python
+Copy code
+"hypr_sunset": {
+    "temperature": "2800k",
+    "enabled_icon": "󱩌",
+    "disabled_icon": "󰛨",
+    "icon_size": "12px",
+    "interval": 2000,
+    "enable_label": True,
+    "enable_tooltip": True,
+}
+
+## Weather:
+
+```
+python
+"weather": {
+    "location": "Kathmandu",
+    "interval": high_poll_interval,
+    "enable_tooltip": True,
+    "enable_label": True,
+}
+```
+
+Component Descriptions
+* Battery: Configure how battery status is displayed.
+* CPU: Customize CPU display settings.
+* Memory: Configure how memory usage is displayed.
+* Workspaces: Number of workspaces and whether they are occupied.
+* WindowTitle: Customize the window title display.
+* Updates: Display system update information.
