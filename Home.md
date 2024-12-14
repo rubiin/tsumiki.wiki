@@ -48,25 +48,57 @@ Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own con
 ```
 Other components follow a similar structure, where each configuration defines things like icon_size, interval, enable_label, and enable_tooltip.
 
-
-## HyprSunset 
-
+## Battery 
 ```json
-"hypr_sunset": {
-    "temperature": "2800k",
-    "enabled_icon": "󱩌",
-    "disabled_icon": "󰛨",
+"battery": {
+    "enable_label": true,
+    "enable_tooltip": true,
+    "interval": 2000,
+    "hide_label_when_full": true,
+}
+```
+* hide_label_when_full: Hide battery level when battery is full.
+* interval: The update interval for battery.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip.
+
+## Bluetooth 
+```json
+"bluetooth": {
+    "icon_size": 22,
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon_size: Size of the icon in number.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## Brightness 
+```json
+"brightness": {
+    "icon_size": "14px",
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon_size: Size of the icon in px.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## CPU 
+```json
+"cpu": {
+    "icon": "",
     "icon_size": "12px",
     "interval": 2000,
     "enable_label": true,
     "enable_tooltip": true,
 }
 ```
-* temperature: Sets the color temperature.
-* enabled_icon: The icon used when enabled.
-* disabled_icon: The icon used when disabled.
-* icon_size: Size of the icon.
-* interval: The update interval for hyprsunset.
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
+* interval: The update interval for cpu.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
@@ -88,36 +120,32 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
-## Battery 
+## HyprSunset 
 ```json
-"battery": {
-    "enable_label": true,
-    "enable_tooltip": true,
-    "interval": 2000,
-    "hide_label_when_full": true,
-}
-```
-* hide_label_when_full: Hide battery level when battery is full.
-* interval: The update interval for battery.
-* enable_label: Whether to show a label.
-* enable_tooltip: Whether to show a tooltip.
-
-## CPU 
-```json
-"cpu": {
-    "icon": "",
+"hypr_sunset": {
+    "temperature": "2800k",
+    "enabled_icon": "󱩌",
+    "disabled_icon": "󰛨",
     "icon_size": "12px",
     "interval": 2000,
     "enable_label": true,
     "enable_tooltip": true,
 }
 ```
-* icon: The icon used to display the module.
-* icon_size: Size of the icon in px.
-* interval: The update interval for cpu.
+* temperature: Sets the color temperature.
+* enabled_icon: The icon used when enabled.
+* disabled_icon: The icon used when disabled.
+* icon_size: Size of the icon.
+* interval: The update interval for hyprsunset.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
+## Language 
+```json
+"language": {"length": 3}
+
+```
+* length - Sets the length of the language display.
 
 ## Memory 
 ```json
@@ -133,6 +161,24 @@ Other components follow a similar structure, where each configuration defines th
 * icon_size: Size of the icon in px.
 * interval: The update interval for memory.
 * enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
+## MPRIS 
+```json
+"mpris": {
+    "length": 30,
+    "enable_tooltip": true,
+}
+```
+Configures the media player information system (MPRIS) display settings.
+
+## Power Button 
+```json
+"power": {"icon": "󰐥", "icon_size": "12px", "enable_tooltip": true}
+
+```
+* icon: The icon used to display the module.
+* icon_size: Size of the icon in px.
 * enable_tooltip: Whether to show a tooltip
 
 ## Storage 
@@ -151,20 +197,12 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Workspaces 
+## TaskBar and System Tray 
 ```json
-"workspaces": {"count": 8, "occupied": true}
+"task_bar": {"icon_size": 22}
+"system_tray": {"icon_size": 22}
 ```
-* count: Number of workspaces.
-* occupied: Indicates whether workspaces should show as occupied or not.
-
-## Window Title 
-```json
-"window_title": {"length": 20, "enable_icon": true}
-
-```
-* length: Maximum length for the window title.
-* enable_icon: Whether to display the icon in the title bar.
+* size - the size of the icon in number
 
 ## Updates 
 ```json
@@ -185,6 +223,18 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
+## Volume 
+```json
+"volume": {
+    "icon_size": "14px",
+    "enable_label": true,
+    "enable_tooltip": true,
+}
+```
+* icon_size: Size of the icon in px.
+* enable_label: Whether to show a label.
+* enable_tooltip: Whether to show a tooltip
+
 ## Weather 
 ```json
 "weather": {
@@ -200,60 +250,17 @@ Other components follow a similar structure, where each configuration defines th
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
-## Bluetooth 
+## Window Title 
 ```json
-"bluetooth": {
-    "icon_size": 22,
-    "enable_label": true,
-    "enable_tooltip": true,
-}
-```
-* icon_size: Size of the icon in number.
-* enable_label: Whether to show a label.
-* enable_tooltip: Whether to show a tooltip
-
-## Volume 
-```json
-"volume": {
-    "icon_size": "14px",
-    "enable_label": true,
-    "enable_tooltip": true,
-}
-```
-* icon_size: Size of the icon in px.
-* enable_label: Whether to show a label.
-* enable_tooltip: Whether to show a tooltip
-
-## MPRIS 
-```json
-"mpris": {
-    "length": 30,
-    "enable_tooltip": true,
-}
-```
-Configures the media player information system (MPRIS) display settings.
-
-## Language 
-```json
-"language": {"length": 3}
+"window_title": {"length": 20, "enable_icon": true}
 
 ```
+* length: Maximum length for the window title.
+* enable_icon: Whether to display the icon in the title bar.
 
-* length - Sets the length of the language display.
-
-## TaskBar and System Tray 
-
+## Workspaces 
 ```json
-"task_bar": {"icon_size": 22}
-"system_tray": {"icon_size": 22}
+"workspaces": {"count": 8, "occupied": true}
 ```
-* size - the size of the icon in number
-
-## Power Button 
-```json
-"power": {"icon": "󰐥", "icon_size": "12px", "enable_tooltip": true}
-
-```
-* icon: The icon used to display the module.
-* icon_size: Size of the icon in px.
-* enable_tooltip: Whether to show a tooltip
+* count: Number of workspaces.
+* occupied: Indicates whether workspaces should show as occupied or not.
