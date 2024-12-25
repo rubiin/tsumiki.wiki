@@ -252,10 +252,14 @@ Configures the media player information system (MPRIS) display settings.
 
 ## Window Title 
 ```json
-"window_title": {"length": 20, "enable_icon": true}
+"window_title": { 
+    "truncation": true,
+    "truncation_size": 50, 
+   "enable_icon": true}
 
 ```
-* length: Maximum length for the window title.
+* truncation: whether to limit the window title.
+* truncation_size: Maximum length for the window title (requires truncation set to true).
 * enable_icon: Whether to display the icon in the title bar.
 
 ## Workspaces 
