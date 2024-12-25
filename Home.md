@@ -272,7 +272,7 @@ Configures the media player information system (MPRIS) display settings.
       "6": "󰕼",
       "7": "󰏦",
       "8": "󰏧"
-    }, ignore: [1] }
+    }, "ignore": [1] }
 ```
 * count: Number of workspaces.
 * hide_unoccupied: Indicates whether workspaces should show as occupied or not.
