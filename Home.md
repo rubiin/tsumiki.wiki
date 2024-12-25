@@ -260,7 +260,23 @@ Configures the media player information system (MPRIS) display settings.
 
 ## Workspaces 
 ```json
-"workspaces": {"count": 8, "occupied": true}
+"workspaces": {"count": 8,"hide_unoccupied": true,
+    "reverse_scroll": false,
+    "empty_scroll": false,
+    "icon_map": {
+      "1":"",
+      "2": "",
+      "3": "",
+      "4": "󰏆",
+      "5": "",
+      "6": "󰕼",
+      "7": "󰏦",
+      "8": "󰏧"
+    }, ignore: [1] }
 ```
 * count: Number of workspaces.
-* occupied: Indicates whether workspaces should show as occupied or not.
+* hide_unoccupied: Indicates whether workspaces should show as occupied or not.
+* reverse_scroll: Invert scroll direction
+* empty_scroll: scroll to empty workspaces
+* icon_map: map an icon to a workspace instead of number
+* ignore: ignores workspaces from the widget
