@@ -46,19 +46,17 @@ Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own con
     "enable_tooltip": true
 }
 ```
-Other components follow a similar structure, where each configuration defines things like icon_size, interval, enable_label, and enable_tooltip.
+Other components follow a similar structure, where each configuration defines things like icon_size, enable_label, and enable_tooltip.
 
 ## Battery 
 ```json
 "battery": {
     "enable_label": true,
     "enable_tooltip": true,
-    "interval": 2000,
     "hide_label_when_full": true,
 }
 ```
 * hide_label_when_full: Hide battery level when battery is full.
-* interval: The update interval for battery.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
@@ -91,14 +89,12 @@ Other components follow a similar structure, where each configuration defines th
 "cpu": {
     "icon": "",
     "icon_size": "12px",
-    "interval": 2000,
     "enable_label": true,
     "enable_tooltip": true,
 }
 ```
 * icon: The icon used to display the module.
 * icon_size: Size of the icon in px.
-* interval: The update interval for cpu.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip.
 
@@ -151,7 +147,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "memory": {
     "icon": "",
-    "interval": 2000,
     "icon_size": "12px",
     "enable_label": true,
     "enable_tooltip": true,
@@ -159,7 +154,6 @@ Other components follow a similar structure, where each configuration defines th
 ```
 * icon: The icon used to display the module.
 * icon_size: Size of the icon in px.
-* interval: The update interval for memory.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
@@ -181,11 +175,26 @@ Configures the media player information system (MPRIS) display settings.
 * icon_size: Size of the icon in px.
 * enable_tooltip: Whether to show a tooltip
 
+## Recorder 
+```json
+"recorder": {  
+    "photos": "Pictures/Screenshots",
+    "videos": "Videos/Screencasting",
+    "tooltip": true,
+    "icon_size": 14
+}
+
+```
+* photos: The icon used to display the module.
+* videos: Size of the icon in px.
+* tooltip: Whether to show a tooltip
+* icon_size: Size of the icon in number
+
+
 ## Storage 
 ```json
 "storage": {
     "icon": "󰋊",
-    "interval": 2000,
     "icon_size": "14px",
     "enable_label": true,
     "enable_tooltip": true,
@@ -193,7 +202,6 @@ Configures the media player information system (MPRIS) display settings.
 ```
 * icon: The icon used to display the module.
 * icon_size: Size of the icon in px.
-* interval: The update interval for storage.
 * enable_label: Whether to show a label.
 * enable_tooltip: Whether to show a tooltip
 
@@ -255,7 +263,7 @@ Configures the media player information system (MPRIS) display settings.
 "window_title": { 
     "truncation": true,
     "truncation_size": 50, 
-   "enable_icon": true}
+    "enable_icon": true}
 
 ```
 * truncation: whether to limit the window title.
