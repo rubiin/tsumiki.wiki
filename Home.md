@@ -7,6 +7,7 @@ This repository defines the configuration settings for a modular system, allowin
 ## Default Configuration
 
 The default configuration is stored in the `DEFAULT_CONFIG` dictionary. It includes default values for various sections, such as the layout of the bar, settings for battery, CPU, weather, and other system components.
+By default, `config.json` is read. If the config is not found, then `config.toml` is read. For sample configuration, please see `example` folder.
 
 # General Configuration
 
@@ -28,7 +29,6 @@ The default configuration is stored in the `DEFAULT_CONFIG` dictionary. It inclu
         "bar_style": "default",
         "location": "top",
         "widget_style": "default",
-        "desktop_clock": true,
     }
 
 ```
@@ -64,7 +64,7 @@ The default configuration is stored in the `DEFAULT_CONFIG` dictionary. It inclu
   Specifies the format of the date displayed on the desktop clock. Example: `%A, %d %B %Y`.
 
 - **check_updates** (boolean):
-  Determines whether the system should automatically check for updates.
+  Determines whether the system should automatically check for updates on bar launch.
 
 - **auto_hide** (boolean):
   Defines whether the panel should automatically hide when not in use.
@@ -111,14 +111,13 @@ Each component, such as hypr_sunset, battery, cpu, memory, etc., has its own con
     "temperature": "2800k",
     "enabled_icon": "󱩌",
     "disabled_icon": "󰛨",
-    "icon_size": "12px",
     "interval": 2000,
     "label": true,
     "tooltip": true
 }
 ```
 
-Other components follow a similar structure, where each configuration defines things like icon_size, label, and tooltip.
+Other components follow a similar structure, where each configuration defines things like label, and tooltip.
 
 ## Battery
 
@@ -128,6 +127,8 @@ Other components follow a similar structure, where each configuration defines th
     "tooltip": true,
     "hide_label_when_full": true,
     "full_battery_level": 100,
+    "orientation": "vertical",
+    "icon_size": 22,
 }
 ```
 
@@ -142,6 +143,9 @@ Other components follow a similar structure, where each configuration defines th
 
 - **full_battery_level** (integer):
   Defines the battery level percentage at which the system is considered to be fully charged. The default is 100.
+
+- **orientation** (string; enum: "horizontal", "vertical"):
+  Specifies the orientation of the battery display. It can be either horizontal or vertical.
 
 ## Bluetooth
 
@@ -166,16 +170,12 @@ Other components follow a similar structure, where each configuration defines th
 
 ```json
 "brightness": {
-    "icon_size": "14px",
     "label": true,
     "tooltip": true,
     "icon": "󰏨",
     "step_size": 5,
 }
 ```
-
-- **icon_size** (string):
-  Specifies the size of the icons. The value is defined in CSS units (e.g., pixels), and in this case, the icon size is set to `"14px"`.
 
 - **label** (boolean):
   Determines whether a label should be displayed. When set to true, the label will be shown.
@@ -209,14 +209,12 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "cpu": {
     "icon": "",
-    "icon_size": "12px",
     "label": true,
     "tooltip": true,
 }
 ```
 
 - icon: The icon used to display the module.
-- icon_size: Size of the icon in px.
 - label: Whether to show a label.
 - tooltip: Whether to show a tooltip.
 - round: Whether to round the temperature.
@@ -230,7 +228,6 @@ Other components follow a similar structure, where each configuration defines th
 "hypr_idle": {
     "enabled_icon": "",
     "disabled_icon": "",
-    "icon_size": "12px",
     "label": true,
     "tooltip": true,
 }
@@ -241,9 +238,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **disabled_icon** (string):
   Specifies the icon to be displayed when the element is disabled. In this case, the disabled icon is represented by `""`.
-
-- **icon_size** (string):
-  Defines the size of the icon. In this case, the icon size is set to `"12px"`.
 
 - **label** (boolean):
   Specifies whether a label should be displayed. In this case, the value is `true`, meaning the label will be shown.
@@ -258,7 +252,6 @@ Other components follow a similar structure, where each configuration defines th
     "temperature": "2800k",
     "enabled_icon": "󱩌",
     "disabled_icon": "󰛨",
-    "icon_size": "12px",
     "label": true,
     "tooltip": true,
 }
@@ -273,9 +266,6 @@ Other components follow a similar structure, where each configuration defines th
 - **disabled_icon** (string):
   Specifies the icon to be displayed when the element is disabled. In this case, the disabled icon is represented by `"󰛨"`.
 
-- **icon_size** (string):
-  Defines the size of the icon. In this case, the icon size is set to `"12px"`.
-
 - **label** (boolean):
   Specifies whether a label should be displayed. In this case, the value is `true`, meaning the label will be shown.
 
@@ -287,7 +277,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "hypr_picker": {
     "icon": "",
-    "icon_size": "14px",
     "label": true,
     "tooltip": true,
 }
@@ -295,9 +284,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   Specifies the icon to be displayed. In this case, the icon is represented by `""`.
-
-- **icon_size** (string):
-  Defines the size of the icon. In this case, the icon size is set to `"14px"`.
 
 - **label** (boolean):
   Specifies whether a label should be displayed. In this case, the value is `true`, meaning the label will be shown.
@@ -319,7 +305,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "memory": {
     "icon": "",
-    "icon_size": "12px",
     "label": true,
     "tooltip": true,
 }
@@ -327,9 +312,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   Specifies the icon to be displayed. In this case, the icon is represented by `""`.
-
-- **icon_size** (string):
-  Defines the size of the icon. In this case, the icon size is set to `"12px"`.
 
 - **label** (boolean):
   Specifies whether a label should be displayed. In this case, the value is `true`, meaning the label will be shown.
@@ -357,7 +339,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "ocr": {
 "icon": "󰐳",
-"icon_size": "14px",
 "label": true,
 "tooltip": true,
 }
@@ -366,9 +347,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   The icon used to display the module. In this case, the icon is "󰐳".
-
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "14px".
 
 - **label** (boolean):
   Whether to show a label. In this case, it is set to true.
@@ -379,18 +357,40 @@ Other components follow a similar structure, where each configuration defines th
 ## Power Button
 
 ```json
-"power": {"icon": "󰐥", "icon_size": "12px", "tooltip": true}
+"power": {"icon": "󰐥","tooltip": true,
+        "items_per_row": 3,
+        "icon_size": 100,
+        "buttons": {
+            "shutdown": "systemctl poweroff",
+            "reboot": "systemctl reboot",
+            "hibernate": "systemctl hibernate",
+            "suspend": "systemctl suspend",
+            "lock": "loginctl lock-session",
+            "logout": "loginctl terminate-user $USER",
+        }, }
 
 ```
 
 - **icon** (string):
   The icon used to display the module. In this case, the icon is "󰐥".
 
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "12px".
-
 - **tooltip** (boolean):
   Whether to show a tooltip. In this case, it is set to true.
+
+- **buttons** (object):
+  A dictionary of buttons and their corresponding commands. In this case, the buttons are defined as follows:
+  - **shutdown**: Executes the command "systemctl poweroff".
+  - **reboot**: Executes the command "systemctl reboot".
+  - **hibernate**: Executes the command "systemctl hibernate".
+  - **suspend**: Executes the command "systemctl suspend".
+  - **lock**: Executes the command "loginctl lock-session".
+  - **logout**: Executes the command "loginctl terminate-user $USER".
+
+- **items_per_row** (integer):
+  The number of items to display per row. In this case, it is set to 3.
+
+- **icon_size** (integer):
+  The size of the icon in number. In this case, it is set to 100.
 
 ## Recorder
 
@@ -421,7 +421,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "submap": {
 "icon": "󰋊",
-"icon_size": "14px",
 "label": true,
 "tooltip": true,
 }
@@ -430,9 +429,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   The icon used to display the module. In this case, the icon is "󰋊".
-
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "14px".
 
 - **label** (boolean):
   Whether to show a label. In this case, it is set to true.
@@ -445,7 +441,6 @@ Other components follow a similar structure, where each configuration defines th
 ```json
 "storage": {
 "icon": "󰋊",
-"icon_size": "14px",
 "label": true,
 "tooltip": true,
 }
@@ -453,9 +448,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   The icon used to display the module. In this case, the icon is "󰋊".
-
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "14px".
 
 - **label** (boolean):
   Whether to show a label. In this case, it is set to true.
@@ -482,7 +474,6 @@ Other components follow a similar structure, where each configuration defines th
 "updates": {
 "os": "arch",
 "icon": "󱧘",
-"icon_size": "14px",
 "interval": 60000,
 "tooltip": true,
 "label": true,
@@ -494,9 +485,6 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon** (string):
   The icon used to display the module. In this case, the icon is "󱧘".
-
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "14px".
 
 - **interval** (integer):
   The update interval for updates. In this case, it is set to 60000 milliseconds.
@@ -511,15 +499,11 @@ Other components follow a similar structure, where each configuration defines th
 
 ```json
 "volume": {
-"icon_size": "14px",
 "label": true,
 "tooltip": true,
 "step_size": 5,
 }
 ```
-
-- **icon_size** (string):
-  The size of the icon in px. In this case, it is set to "14px".
 
 - **label** (boolean):
   Whether to show a label. In this case, it is set to true.
@@ -537,13 +521,12 @@ Other components follow a similar structure, where each configuration defines th
 "location": "Kathmandu",
 "interval": 60000,
 "tooltip": true,
-"label": true,
-"detect_location": false,
+"label": true
 }
 ```
 
 - **location** (string):
-  The location to display weather for. In this case, it is set to "Kathmandu".
+  The location to display weather for. In this case, it is set to "Kathmandu". This is the location to show the weather, you can use city name, latitude, longitude or zip code example: "Kathmandu", "27.7172,85.324", "12345".
 
 - **interval** (integer):
   The update interval for weather. In this case, it is set to 60000 milliseconds.
@@ -554,8 +537,6 @@ Other components follow a similar structure, where each configuration defines th
 - **tooltip** (boolean):
   Whether to show a tooltip. In this case, it is set to true.
 
-- **detect_location** (boolean):
-  Whether to detect the location automatically. In this case, it is set to false.
 
 ## Window Title
 
