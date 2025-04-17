@@ -26,7 +26,6 @@ By default, `config.json` is read. If the config is not found, then `config.toml
         "debug": false,
         "layer": "top",
         "auto_hide": false,
-        "bar_style": "default",
         "location": "top",
         "widget_style": "default",
     }
@@ -38,9 +37,6 @@ By default, `config.json` is read. If the config is not found, then `config.toml
 
 - **location** (string; enum: "top", "bottom"):
   Determines where the panel is positioned on the screen. It can either be at the top or the bottom.
-
-- **bar_style** (string; enum: "default", "floating"):
-  Selects the style of the panel bar. "default" provides a standard appearance, while "floating" gives it a floating look.
 
 - **layer** (string; enum: "background", "bottom", "top", "overlay"):
   Specifies the stacking order or z-index of the panel, determining which layer it should be rendered on.
@@ -211,6 +207,7 @@ Other components follow a similar structure, where each configuration defines th
     "icon": "",
     "label": true,
     "tooltip": true,
+    "show_icon": true,
 }
 ```
 
@@ -221,6 +218,7 @@ Other components follow a similar structure, where each configuration defines th
 - unit: The unit of the temperature.
 - show_unit: Whether to show the unit.
 - sensor: The sensor to use for temperature.
+- show_icon: Whether to show the icon.
 
 ## HyprIdle
 
@@ -279,6 +277,7 @@ Other components follow a similar structure, where each configuration defines th
     "icon": "",
     "label": true,
     "tooltip": true,
+    "show_icon": true,
 }
 ```
 
@@ -290,6 +289,9 @@ Other components follow a similar structure, where each configuration defines th
 
 - **tooltip** (boolean):
   Specifies whether a tooltip should be displayed. In this case, the value is `true`, meaning the tooltip will be shown.
+
+- **show_icon** (boolean):
+  Specifies whether the icon should be displayed. In this case, the value is `true`, meaning the icon will be shown.
 
 ## Language
 
@@ -307,6 +309,7 @@ Other components follow a similar structure, where each configuration defines th
     "icon": "",
     "label": true,
     "tooltip": true,
+    "show_icon": true,
 }
 ```
 
@@ -318,6 +321,9 @@ Other components follow a similar structure, where each configuration defines th
 
 - **tooltip** (boolean):
   Specifies whether a tooltip should be displayed. In this case, the value is `true`, meaning the tooltip will be shown.
+
+- **show_icon** (boolean):
+  Specifies whether the icon should be displayed. In this case, the value is `true`, meaning the icon will be shown.
 
 ## MPRIS
 
@@ -360,6 +366,8 @@ Other components follow a similar structure, where each configuration defines th
 "power": {"icon": "󰐥","tooltip": true,
         "items_per_row": 3,
         "icon_size": 100,
+        "show_icon": true,
+        "label": true,
         "buttons": {
             "shutdown": "systemctl poweroff",
             "reboot": "systemctl reboot",
@@ -391,6 +399,10 @@ Other components follow a similar structure, where each configuration defines th
 
 - **icon_size** (integer):
   The size of the icon in number. In this case, it is set to 100.
+- **show_icon** (boolean):
+  Whether to show the icon. In this case, it is set to true.
+- **label** (boolean):
+  Whether to show a label. In this case, it is set to true.
 
 ## Recorder
 
@@ -423,6 +435,7 @@ Other components follow a similar structure, where each configuration defines th
 "icon": "󰋊",
 "label": true,
 "tooltip": true,
+"show_icon": true,
 }
 
 ```
@@ -435,6 +448,9 @@ Other components follow a similar structure, where each configuration defines th
 
 - **tooltip** (boolean):
   Whether to show a tooltip. In this case, it is set to true.
+
+- **show_icon** (boolean):
+  Whether to show the icon. In this case, it is set to true.
 
 ## Storage
 
@@ -443,6 +459,7 @@ Other components follow a similar structure, where each configuration defines th
 "icon": "󰋊",
 "label": true,
 "tooltip": true,
+"show_icon": true,
 }
 ```
 
@@ -454,6 +471,10 @@ Other components follow a similar structure, where each configuration defines th
 
 - **tooltip** (boolean):
   Whether to show a tooltip. In this case, it is set to true.
+
+
+- **show_icon** (boolean):
+  Whether to show the icon. In this case, it is set to true.
 
 ## TaskBar and System Tray
 
@@ -477,6 +498,7 @@ Other components follow a similar structure, where each configuration defines th
 "interval": 60000,
 "tooltip": true,
 "label": true,
+"show_icon": true,
 }
 ```
 
@@ -494,6 +516,9 @@ Other components follow a similar structure, where each configuration defines th
 
 - **tooltip** (boolean):
   Whether to show a tooltip. In this case, it is set to true.
+
+- **show_icon** (boolean):
+  Whether to show the icon. In this case, it is set to true.
 
 ## Volume
 
@@ -544,7 +569,7 @@ Other components follow a similar structure, where each configuration defines th
 "window_title": {
 "truncation": true,
 "truncation_size": 50,
-"enable_icon": true,
+"icon": true,
 "title_map": []
 }
 ```
@@ -555,7 +580,7 @@ Other components follow a similar structure, where each configuration defines th
 - **truncation_size** (integer):
   Maximum length for the window title (requires truncation set to true). In this case, it is set to 50.
 
-- **enable_icon** (boolean):
+- **icon** (boolean):
   Whether to display the icon in the title bar. In this case, it is set to true.
 
 - **title_map** (array):
